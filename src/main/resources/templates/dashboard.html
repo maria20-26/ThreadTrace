@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreadTrace | Smart Supply Chain</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+                <div>
+                    <h2>ThreadTrace</h2>
+                    <span>SMART SUPPLY CHAIN</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+
+            <nav class="navigation">
+
+                <a th:href="@{/dashboard}" class="nav-link active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a th:href="@{/production}" class="nav-link">
+                    <i class="fa-solid fa-industry"></i>
+                    <span>Production</span>
+                </a>
+
+                <a th:href="@{/material-lots}" class="nav-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Material Lots</span>
+                </a>
+
+                <a th:href="@{/suppliers}" class="nav-link">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Suppliers</span>
+                </a>
+
+                <a th:href="@{/passport}" class="nav-link">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Digital Passports</span>
+                </a>
+
+                <!-- Sustainability Link -->
+                <a th:href="@{/sustainability}" class="nav-link">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Sustainability</span>
+                    <a th:href="@{/certificates}" class="nav-link">
+                        <i class="fa-solid fa-file-shield"></i>
+                        <span>Certificates</span>
+                    </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h4>Need Help?</h4>
+                    <p>Manage your supply chain with confidence.</p>
+                </div>
+
+                <a th:href="@{/logout}" class="nav-link logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">Workspace / Dashboard</span>
+                    <h2>Overview</h2>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="notification-btn" type="button">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile">
+                        <div class="profile-avatar">A</div>
+                        <div>
+                            <strong>Afia</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-tag">SUPPLY CHAIN INTELLIGENCE</span>
+                    <h1>Welcome to ThreadTrace</h1>
+                    <p>Track every thread. Verify every journey. Build a sustainable future.</p>
+                </div>
+
+                <div class="date-label">
+                    <i class="fa-regular fa-calendar"></i>
+                    Supply Chain Overview
+                </div>
+
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <span class="stat-status">Overview</span>
+                    </div>
+                    <h3>Products</h3>
+                    <div class="stat-number">128</div>
+                    <p>Registered products</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <span class="stat-status">Overview</span>
+                    </div>
+                    <h3>Suppliers</h3>
+                    <div class="stat-number">24</div>
+                    <p>Connected suppliers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <span class="stat-status">Overview</span>
+                    </div>
+                    <h3>Production Lots</h3>
+                    <div class="stat-number">356</div>
+                    <p>Recorded production lots</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <span class="stat-status">Overview</span>
+                    </div>
+                    <h3>Digital Passports</h3>
+                    <div class="stat-number">86</div>
+                    <p>Passport records</p>
+                </div>
+
+            </section>
+
+            <!-- Dashboard Grid -->
+            <section class="dashboard-grid">
+
+                <!-- Supply Chain Journey -->
+                <div class="panel journey-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Supply Chain Journey</h3>
+                            <p>From raw materials to finished garments</p>
+                        </div>
+
+                        <span class="live-label">
+                            <span></span> TRACEABILITY
+                        </span>
+                    </div>
+
+                    <div class="journey">
+
+                        <div class="journey-step">
+                            <div class="journey-icon">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <strong>Raw Materials</strong>
+                                <span>Fiber sourcing</span>
+                            </div>
+                            <i class="fa-solid fa-check-circle completed"></i>
+                        </div>
+
+                        <div class="journey-line"></div>
+
+                        <div class="journey-step">
+                            <div class="journey-icon">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <strong>Fabric Processing</strong>
+                                <span>Spinning, dyeing & finishing</span>
+                            </div>
+                            <i class="fa-solid fa-check-circle completed"></i>
+                        </div>
+
+                        <div class="journey-line"></div>
+
+                        <div class="journey-step">
+                            <div class="journey-icon">
+                                <i class="fa-solid fa-scissors"></i>
+                            </div>
+                            <div>
+                                <strong>Garment Production</strong>
+                                <span>Cutting & sewing</span>
+                            </div>
+                            <i class="fa-solid fa-circle-dot current"></i>
+                        </div>
+
+                        <div class="journey-line"></div>
+
+                        <div class="journey-step">
+                            <div class="journey-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div>
+                                <strong>Packaging & Shipping</strong>
+                                <span>Final product delivery</span>
+                            </div>
+                            <i class="fa-regular fa-circle pending"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Sustainability -->
+                <div class="panel sustainability-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Sustainability</h3>
+                            <p>Environmental impact overview</p>
+                        </div>
+
+                        <i class="fa-solid fa-leaf leaf-heading"></i>
+                    </div>
+
+                    <div class="impact-item">
+                        <div class="impact-title">
+                            <span>Water Usage</span>
+                            <strong>12,500 L</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill water"></div>
+                        </div>
+                    </div>
+
+                    <div class="impact-item">
+                        <div class="impact-title">
+                            <span>Energy Consumption</span>
+                            <strong>8,200 kWh</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill energy"></div>
+                        </div>
+                    </div>
+
+                    <div class="impact-item">
+                        <div class="impact-title">
+                            <span>Carbon Emissions</span>
+                            <strong>2,450 kg</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill carbon"></div>
+                        </div>
+                    </div>
+
+                    <div class="sustainability-note">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Build transparency through responsible production.</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Activities -->
+            <section class="panel activity-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Activities</h3>
+                        <p>Latest supply chain records</p>
+                    </div>
+
+                    <a href="#" class="view-all">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="activity-table">
+
+                    <div class="table-row table-header">
+                        <span>ACTIVITY</span>
+                        <span>REFERENCE</span>
+                        <span>STATUS</span>
+                        <span>TYPE</span>
+                    </div>
+
+                    <div class="table-row">
+                        <span class="activity-name">
+                            <i class="fa-solid fa-box"></i>
+                            Fabric lot received
+                        </span>
+                        <span>LOT-2026-001</span>
+                        <span><b class="status-badge success">Completed</b></span>
+                        <span>Material</span>
+                    </div>
+
+                    <div class="table-row">
+                        <span class="activity-name">
+                            <i class="fa-solid fa-scissors"></i>
+                            Cutting process recorded
+                        </span>
+                        <span>LOT-2026-002</span>
+                        <span><b class="status-badge progress-status">In Progress</b></span>
+                        <span>Production</span>
+                    </div>
+
+                    <div class="table-row">
+                        <span class="activity-name">
+                            <i class="fa-solid fa-qrcode"></i>
+                            Product passport prepared
+                        </span>
+                        <span>PASS-2026-001</span>
+                        <span><b class="status-badge success">Completed</b></span>
+                        <span>Passport</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>© 2026 ThreadTrace. Smart Garment Supply Chain Traceability.</p>
+                <span>Transparency • Traceability • Sustainability</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

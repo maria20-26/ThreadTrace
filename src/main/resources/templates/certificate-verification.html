@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification | ThreadTrace</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f5;
+            color: #20332f;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            color: #176b50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #687b74;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+            padding: 13px;
+            border: 1px solid #ccd9d3;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 13px 22px;
+            background: #176b50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 22px;
+            background: #f5faf7;
+            border: 1px solid #d6e7dd;
+            border-radius: 8px;
+        }
+
+        .verified {
+            color: #16834b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .details p {
+            margin: 10px 0;
+        }
+
+        .error {
+            color: #c0392b;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #176b50;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Certificate Verification</h1>
+
+        <p class="subtitle">
+            Enter a Certificate Database ID to check its details.
+        </p>
+
+        <form th:action="@{/certificates/verify}" method="get">
+            <input type="number" name="certificateId" placeholder="Enter Certificate ID" min="1"
+                th:value="${certificateId}" required>
+
+            <button type="submit">Verify Certificate</button>
+        </form>
+
+        <div th:if="${certificate != null}" class="result">
+
+            <p class="verified" th:if="${certificate.status != null
+                   and #strings.equalsIgnoreCase(certificate.status, 'Verified')}">
+                ✓ Certificate Verified
+            </p>
+
+            <p class="error" th:unless="${certificate.status != null
+                       and #strings.equalsIgnoreCase(certificate.status, 'Verified')}">
+                Certificate is not verified.
+            </p>
+
+            <div class="details">
+                <p><strong>Certificate ID:</strong>
+                    <span th:text="${certificate.id}"></span>
+                </p>
+
+                <p><strong>Certificate Name:</strong>
+                    <span th:text="${certificate.certificateName}"></span>
+                </p>
+
+                <p><strong>Supplier:</strong>
+                    <span th:text="${certificate.supplierName}"></span>
+                </p>
+
+                <p><strong>Status:</strong>
+                    <span th:text="${certificate.status}"></span>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}">
+        </p>
+
+        <a th:href="@{/certificates}" class="back">
+            ← Back to Certificates
+        </a>
+
+    </div>
+
+</body>
+
+</html>

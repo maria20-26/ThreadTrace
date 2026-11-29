@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Product Passport | ThreadTrace</title>
+
+    <link rel="stylesheet" th:href="@{/css/passport.css}">
+
+    <style>
+        .passport-wrapper {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .passport-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .passport-header h1 {
+            font-size: 30px;
+            color: #20332f;
+            margin-bottom: 8px;
+        }
+
+        .passport-header p {
+            color: #71817b;
+        }
+
+        .passport-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .product-title {
+            font-size: 25px;
+            color: #20332f;
+            margin-bottom: 10px;
+        }
+
+        .passport-code {
+            color: #71817b;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 30px;
+            background: #e4f5eb;
+            color: #23734b;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .passport-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: #f5f8f6;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .info-box span {
+            display: block;
+            color: #71817b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .info-box strong {
+            color: #20332f;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .section-title {
+            font-size: 21px;
+            color: #20332f;
+            margin-bottom: 20px;
+        }
+
+        .qr-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .qr-details {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .qr-details p {
+            color: #71817b;
+            line-height: 1.7;
+        }
+
+        .qr-image {
+            width: 190px;
+            height: 190px;
+            padding: 10px;
+            border: 1px solid #e4eae6;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .trace-item {
+            border-left: 3px solid #3b9670;
+            padding: 5px 0 20px 20px;
+            margin-left: 8px;
+        }
+
+        .trace-item h3 {
+            color: #20332f;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .trace-item p {
+            color: #71817b;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 18px;
+        }
+
+        .empty-state h2 {
+            color: #20332f;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #71817b;
+        }
+
+        @media (max-width: 650px) {
+            .passport-wrapper {
+                padding: 15px;
+            }
+
+            .passport-card {
+                padding: 20px;
+            }
+
+            .passport-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .passport-header h1 {
+                font-size: 24px;
+            }
+
+            .qr-layout {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="passport-wrapper">
+
+        <div class="passport-header">
+            <div>
+                <h1>ThreadTrace Digital Passport</h1>
+                <p>Track every thread. Verify every journey.</p>
+            </div>
+            <a th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+
+        <div th:if="${passportRecord != null}">
+
+            <!-- Product Information -->
+            <section class="passport-card">
+
+                <h2 class="product-title" th:text="${passportRecord.productName}">
+                    Product Name
+                </h2>
+
+                <p class="passport-code">
+                    Production Code:
+                    <strong th:text="${passportRecord.productionCode}">
+                        PROD-000
+                    </strong>
+                </p>
+
+                <span class="status-badge" th:text="${passportRecord.status}">
+                    Status
+                </span>
+
+                <div class="passport-grid">
+
+                    <div class="info-box">
+                        <span>Product Name</span>
+                        <strong th:text="${passportRecord.productName}">
+                            Product
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Production Code</span>
+                        <strong th:text="${passportRecord.productionCode}">
+                            PROD-000
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Production Stage</span>
+                        <strong th:text="${passportRecord.processStage}">
+                            Production Stage
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Quantity Produced</span>
+                        <strong>
+                            <span th:text="${passportRecord.quantity}">0</span>
+                            Units
+                        </strong>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Production Status</span>
+                        <strong th:text="${passportRecord.status}">
+                            Status
+                        </strong>
+                    </div>
+
+                    <div class="info-box" th:if="${linkedLot != null}">
+                        <span>Material Lot Code</span>
+                        <strong th:text="${linkedLot.lotCode}">
+                            Lot Code
+                        </strong>
+                    </div>
+
+                    <div class="info-box" th:if="${linkedSupplier != null}">
+                        <span>Supplier</span>
+                        <strong th:text="${linkedSupplier.name}">
+                            Supplier Name
+                        </strong>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- QR Code -->
+            <section class="passport-card">
+
+                <h2 class="section-title">Digital Product Passport QR</h2>
+
+                <div class="qr-layout">
+
+                    <div class="qr-details">
+                        <h3>Scan to Verify Product</h3>
+
+                        <p>
+                            Scan this QR code using a mobile phone to access
+                            the digital product passport and view the
+                            available production information.
+                        </p>
+
+                        <p style="margin-top: 12px;">
+                            <strong>Production ID:</strong>
+                            <span th:text="${passportRecord.productionCode}">
+                                PROD-000
+                            </span>
+                        </p>
+
+                        <p style="margin-top: 8px;">
+                            QR code works when your phone and laptop
+                            are connected to the same Wi-Fi network.
+                        </p>
+                    </div>
+
+                    <div>
+                        <img class="qr-image"
+                            th:src="${'https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=http://192.168.1.112:8080/passport/' + passportRecord.productionCode}"
+                            alt="Digital Product Passport QR Code">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Supply Chain Journey -->
+            <section class="passport-card">
+
+                <h2 class="section-title">Product Journey</h2>
+
+                <div class="trace-item">
+                    <h3>Raw Material Sourcing</h3>
+                    <p>
+                        Material information is connected through the
+                        registered material lot.
+                    </p>
+                </div>
+
+                <div class="trace-item">
+                    <h3>Supplier Information</h3>
+                    <p th:if="${linkedSupplier != null}" th:text="${linkedSupplier.name}">
+                        Supplier
+                    </p>
+                    <p th:if="${linkedSupplier == null}">
+                        No linked supplier information is available.
+                    </p>
+                </div>
+
+                <div class="trace-item">
+                    <h3>Material Verification</h3>
+                    <p th:if="${linkedLot != null}" th:text="${linkedLot.status}">
+                        Verification Status
+                    </p>
+                    <p th:if="${linkedLot == null}">
+                        No linked material lot information is available.
+                    </p>
+                </div>
+
+                <div class="trace-item">
+                    <h3>Garment Production</h3>
+                    <p>
+                        <span th:text="${passportRecord.processStage}">
+                            Production Stage
+                        </span>
+                        -
+                        <span th:text="${passportRecord.status}">
+                            Status
+                        </span>
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" th:if="${passportRecord == null}">
+            <h2>No Product Passport Available</h2>
+            <p>
+                Please create a production record first to generate
+                its digital product passport.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
